@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <a href="/products" class="text-indigo-400 mb-8 inline-block hover:underline">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Gallery
+    </a>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="glass-card p-4 rounded-[2rem] overflow-hidden">
+            <img src="/static/{{ product.image }}" class="w-full rounded-2xl" alt="{{ product.name }}">
+        </div>
+
+        <div>
+            <h1 class="text-5xl font-bold mb-4">{{ product.name }}</h1>
+            <p class="text-2xl text-indigo-400 font-bold mb-6">${{ product.price }}</p>
+
+            <div class="glass-card p-6 rounded-2xl mb-8">
+                <h4 class="font-bold mb-2 text-gray-300">Description</h4>
+                <p class="text-gray-400 leading-relaxed">{{ product.description }}</p>
+            </div>
+
+            <div class="flex items-center gap-6 mb-8 text-sm">
+                <div class="flex items-center">
+                    <i class="fas fa-box-open mr-2 text-indigo-400"></i>
+                    <span>Stock: {{ product.stock }} units</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-shield-alt mr-2 text-indigo-400"></i>
+                    <span>Secure Purchase</span>
+                </div>
+            </div>
+
+            <button
+                class="btn-premium w-full py-4 rounded-2xl text-lg font-bold flex justify-center items-center gap-3 {% if product.stock == 0 %}opacity-50 cursor-not-allowed grayscale{% endif %}"
+                {% if product.stock == 0 %}disabled{% endif %}>
+                <i class="fas fa-shopping-cart"></i>
+                {% if product.stock > 0 %}Add to Collection{% else %}Out of Stock{% endif %}
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

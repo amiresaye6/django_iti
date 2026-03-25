@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Market | {% block title %}{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        .bg-animate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(-10%, -10%);
+            }
+
+            to {
+                transform: translate(20%, 20%);
+            }
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-animate">
+        <div class="blob"></div>
+    </div>
+
+    <nav class="glass-card sticky top-0 z-50 px-6 py-4 flex justify-between items-center mx-4 mt-4 rounded-2xl">
+        <a href="/"
+            class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+            ELITE
+        </a>
+        <div class="hidden md:flex gap-8 text-sm font-semibold">
+            <a href="/products" class="hover:text-indigo-400 transition">Products</a>
+            <a href="/about" class="hover:text-indigo-400 transition">About Us</a>
+            <a href="/contact" class="hover:text-indigo-400 transition">Contact</a>
+        </div>
+        <button class="md:hidden text-2xl"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <main class="min-h-screen p-4 md:p-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="glass-card m-4 p-8 rounded-2xl text-center text-gray-400 text-sm">
+        <p>&copy; 2026 Elite Marketplace. Crafted for premium experiences.</p>
+    </footer>
+</body>
+
+</html>

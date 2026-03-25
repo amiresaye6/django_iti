@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}About Elite{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+        <h1
+            class="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+            Our Vision
+        </h1>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+            We are a group of developers from the ITI Zagazig branch, dedicated to building the future of digital
+            marketplaces through clean code and modern design.
+        </p>
+    </div>
+
+    <h2 class="text-3xl font-bold mb-8 text-center">Meet the Team</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="glass-card p-8 rounded-3xl text-center hover:translate-y-[-10px] transition-transform">
+            <div
+                class="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold">
+                A
+            </div>
+            <h3 class="text-xl font-bold">Amir Alsayed</h3>
+            <p class="text-indigo-400 text-sm mb-4">Lead Developer</p>
+            <p class="text-gray-400 text-xs italic">"Focusing on Full-stack & IoT integration."</p>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl text-center hover:translate-y-[-10px] transition-transform">
+            <div
+                class="w-24 h-24 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold">
+                A
+            </div>
+            <h3 class="text-xl font-bold">Amir Maula</h3>
+            <p class="text-indigo-400 text-sm mb-4">Core Contributor</p>
+            <p class="text-gray-400 text-xs italic">"Specializing in modern web frameworks."</p>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl text-center hover:translate-y-[-10px] transition-transform">
+            <div
+                class="w-24 h-24 bg-gradient-to-br from-blue-500 to-teal-600 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold">
+                E
+            </div>
+            <h3 class="text-xl font-bold">Elazazy & Team</h3>
+            <p class="text-indigo-400 text-sm mb-4">Project Collaborators</p>
+            <p class="text-gray-400 text-xs italic">"Building the ReeMind ecosystem together."</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

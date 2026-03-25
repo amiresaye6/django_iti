@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Explore Marketplace{% endblock %}
+
+{% block content %}
+<header class="mb-12 text-center">
+    <h1 class="text-4xl md:text-6xl font-bold mb-4">Curated Collection</h1>
+    <p class="text-gray-400">Discover exclusive digital and physical assets.</p>
+</header>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+    {% for product in products %}
+    <div class="glass-card rounded-3xl overflow-hidden flex flex-col group">
+        <div class="relative overflow-hidden h-64">
+            <img src="/static/{{ product.image }}" alt="{{ product.name }}"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            {% if product.stock == 0 %}
+            <div class="absolute top-4 right-4 bg-red-500/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold">
+                OUT OF STOCK
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="p-6 flex flex-col flex-grow">
+            <h3 class="text-xl font-bold mb-2">{{ product.name }}</h3>
+            <p class="text-gray-400 text-sm line-clamp-2 mb-4">{{ product.description }}</p>
+
+            <div class="mt-auto flex justify-between items-center">
+                <span class="text-2xl font-bold text-indigo-400">${{ product.price }}</span>
+                <a href="/products/{{ product.id }}" class="btn-premium px-5 py-2 rounded-xl text-sm font-bold">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
