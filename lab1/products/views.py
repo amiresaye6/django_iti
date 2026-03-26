@@ -1,93 +1,76 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
+from products.models import Product
+from categories.models import Category
 
-products = [
-    {
-        "id": 1,
-        "name": "The Classic Crewmate",
-        "stock": 10,
-        "image": "images/amongus.png",
-        "price": 5.00,
-        "description": "A suspicious little astronaut looking for tasks to complete."
-    },
-    {
-        "id": 2,
-        "name": "King of the Pirates Sticker",
-        "stock": 50,
-        "image": "images/Monkey D Luffy Sticker.jpeg",
-        "price": 3.50,
-        "description": "High-quality Monkey D. Luffy sticker. Ready to set sail on your laptop."
-    },
-    {
-        "id": 3,
-        "name": "Spaceman Explorer",
-        "stock": 2,
-        "image": "images/spaceman1.webp",
-        "price": 150.00,
-        "description": "Professional-grade astronaut gear for your digital desktop."
-    },
-    {
-        "id": 4,
-        "name": "Midnight Shawerma",
-        "stock": 100,
-        "image": "images/shawerma.webp",
-        "price": 12.99,
-        "description": "The ultimate comfort food. Perfectly wrapped and full of flavor."
-    },
-    {
-        "id": 5,
-        "name": "Emergency Red Crewmate",
-        "stock": 0,
-        "image": "images/redAmongus.png",
-        "price": 5.00,
-        "description": "He's not the impostor, he's just very focused. Out of stock due to suspicion."
-    },
-    {
-        "id": 6,
-        "name": "Abstract Pattern A",
-        "stock": 15,
-        "image": "images/0b92576f99380984ab812b2212e1a514.jpg",
-        "price": 45.00,
-        "description": "A unique geometric design perfect for background aesthetics."
-    },
-    {
-        "id": 7,
-        "name": "Vibrant Texture B",
-        "stock": 8,
-        "image": "images/2b22f819a64dc844985e976e2866ffe7.jpg",
-        "price": 30.00,
-        "description": "High-resolution texture file for modern UI design."
-    },
-    {
-        "id": 8,
-        "name": "Super Shawerma Combo",
-        "stock": 25,
-        "image": "images/shawerma.webp",
-        "price": 25.00,
-        "description": "A larger serving for the true shawerma enthusiast."
-    },
-    {
-        "id": 9,
-        "name": "Deep Space Traveler",
-        "stock": 1,
-        "image": "images/spaceman1.webp",
-        "price": 199.99,
-        "description": "Limited edition spaceman render for your collection."
-    },
-    {
-        "id": 10,
-        "name": "Gomu Gomu Sticker Pack",
-        "stock": 12,
-        "image": "images/Monkey D Luffy Sticker.jpeg",
-        "price": 10.00,
-        "description": "A bundle of three stickers featuring everyone's favorite captain."
-    }
-]
+def get_products():
+    """Fetch all products from database"""
+    return Product.objects.all()
 
-def products_list(requist):
-    return render(requist, 'products/products.html',
+def products_list(request):
+    """Render products list page"""
+    products = get_products()
+    return render(request, 'products/products.html',
                   context={'products': products}
                   )
 
 def product_detail(request, product_id):
-    product = next(item for item in products if item["id"] == product_id)
+    """Render product details page"""
+    product = get_object_or_404(Product, id=product_id)
     return render(request, 'products/product_detail.html', {'product': product})
+
+def create_product(request):
+    """Create a new product"""
+    categories = Category.objects.all()
+    
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        description = request.POST.get("description", "").strip()
+        price = request.POST.get("price", "").strip()
+        stock = request.POST.get("stock", "").strip()
+        image = request.FILES.get("image")
+        category_id = request.POST.get("category")
+        
+        category = Category.objects.filter(pk=category_id).first() if category_id else None
+        
+        product = Product(
+            name=name,
+            description=description,
+            price=float(price) if price else 0,
+            stock=int(stock) if stock else 0,
+            image=image,
+            category=category
+        )
+        product.save()
+        return redirect('productDetails', product_id=product.id)
+    
+    return render(request, 'products/create.html',
+                  context={'categories': categories})
+
+def edit_product(request, product_id):
+    """Edit an existing product"""
+    product = get_object_or_404(Product, id=product_id)
+    categories = Category.objects.all()
+    
+    if request.method == "POST":
+        product.name = request.POST.get("name", "").strip()
+        product.description = request.POST.get("description", "").strip()
+        product.price = float(request.POST.get("price", product.price))
+        product.stock = int(request.POST.get("stock", product.stock))
+        
+        if request.FILES.get("image"):
+            product.image = request.FILES.get("image")
+        
+        category_id = request.POST.get("category")
+        product.category = Category.objects.filter(pk=category_id).first() if category_id else None
+        
+        product.save()
+        return redirect('productDetails', product_id=product.id)
+    
+    return render(request, 'products/edit.html',
+                  context={'product': product, 'categories': categories})
+
+def delete_product(request, product_id):
+    """Delete a product"""
+    product = get_object_or_404(Product, id=product_id)
+    product.delete()
+    return redirect('productsList')

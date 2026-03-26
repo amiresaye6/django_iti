@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Create Product{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-4xl font-bold mb-8">Create New Product</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="glass-card p-8 rounded-2xl">
+        {% csrf_token %}
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Product Name</label>
+            <input type="text" name="name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="Enter product name">
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Description</label>
+            <textarea name="description" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="Describe your product"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+            <div>
+                <label class="block text-sm font-semibold mb-2">Price</label>
+                <input type="number" name="price" step="0.01" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="0.00">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-2">Stock</label>
+                <input type="number" name="stock" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="0">
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Category</label>
+            <select name="category" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+                <option value="">-- No Category --</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Product Image</label>
+            <input type="file" name="image" accept="image/*" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+        </div>
+
+        <div class="flex gap-4">
+            <button type="submit" class="btn-premium flex-1 py-3 rounded-xl font-bold">
+                <i class="fas fa-plus mr-2"></i>Create Product
+            </button>
+            <a href="/products" class="bg-white/5 border border-white/10 flex-1 py-3 rounded-xl font-bold text-center hover:bg-white/10 transition">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

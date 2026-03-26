@@ -5,16 +5,36 @@
 <header class="mb-12 text-center">
     <h1 class="text-4xl md:text-6xl font-bold mb-4">Curated Collection</h1>
     <p class="text-gray-400">Discover exclusive digital and physical assets.</p>
+    <a href="/products/create" class="btn-premium inline-block mt-6 px-8 py-3 rounded-xl font-bold">
+        <i class="fas fa-plus mr-2"></i>Add Product
+    </a>
 </header>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
     {% for product in products %}
-    <div class="glass-card rounded-3xl overflow-hidden flex flex-col group">
+    <div class="glass-card rounded-3xl overflow-hidden flex flex-col group relative">
+        <div class="absolute top-3 right-3 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <a href="/products/edit/{{ product.id }}" class="bg-blue-600 hover:bg-blue-700 p-2 rounded-lg transition">
+                <i class="fas fa-edit text-white"></i>
+            </a>
+            <a href="/products/delete/{{ product.id }}"
+                onclick="return confirm('Are you sure you want to delete this product?');"
+                class="bg-red-600 hover:bg-red-700 p-2 rounded-lg transition">
+                <i class="fas fa-trash text-white"></i>
+            </a>
+        </div>
+
         <div class="relative overflow-hidden h-64">
-            <img src="/static/{{ product.image }}" alt="{{ product.name }}"
+            {% if product.image %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}"
                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            {% else %}
+            <div class="w-full h-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+                <i class="fas fa-image text-4xl text-white/20"></i>
+            </div>
+            {% endif %}
             {% if product.stock == 0 %}
-            <div class="absolute top-4 right-4 bg-red-500/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold">
+            <div class="absolute top-4 left-4 bg-red-500/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold">
                 OUT OF STOCK
             </div>
             {% endif %}
@@ -31,6 +51,11 @@
                 </a>
             </div>
         </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center py-16">
+        <i class="fas fa-box-open text-6xl text-gray-600 mb-4"></i>
+        <p class="text-gray-400 text-lg">No products found yet.</p>
     </div>
     {% endfor %}
 </div>

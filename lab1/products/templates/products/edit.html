@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Edit {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-4xl font-bold mb-8">Edit Product</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="glass-card p-8 rounded-2xl">
+        {% csrf_token %}
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Product Name</label>
+            <input type="text" name="name" value="{{ product.name }}" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Description</label>
+            <textarea name="description" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">{{ product.description }}</textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+            <div>
+                <label class="block text-sm font-semibold mb-2">Price</label>
+                <input type="number" name="price" step="0.01" value="{{ product.price }}" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-2">Stock</label>
+                <input type="number" name="stock" value="{{ product.stock }}" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Category</label>
+            <select name="category" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+                <option value="">-- No Category --</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if product.category.id == category.id %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Product Image</label>
+            {% if product.image %}
+            <div class="mb-3 p-3 glass-card rounded-xl">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="w-full max-h-48 object-cover rounded">
+                <p class="text-xs text-gray-400 mt-2">Current image</p>
+            </div>
+            {% endif %}
+            <input type="file" name="image" accept="image/*" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+        </div>
+
+        <div class="flex gap-4">
+            <button type="submit" class="btn-premium flex-1 py-3 rounded-xl font-bold">
+                <i class="fas fa-save mr-2"></i>Save Changes
+            </button>
+            <a href="/products/{{ product.id }}" class="bg-white/5 border border-white/10 flex-1 py-3 rounded-xl font-bold text-center hover:bg-white/10 transition">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -3,13 +3,33 @@
 
 {% block content %}
 <div class="max-w-6xl mx-auto">
-    <a href="/products" class="text-indigo-400 mb-8 inline-block hover:underline">
-        <i class="fas fa-arrow-left mr-2"></i> Back to Gallery
-    </a>
+    <div class="flex justify-between items-center mb-8">
+        <a href="/products" class="text-indigo-400 inline-block hover:underline">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Gallery
+        </a>
+        <div class="flex gap-3">
+            <a href="/products/edit/{{ product.id }}"
+                class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-bold transition flex items-center gap-2">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+            <a href="/products/delete/{{ product.id }}"
+                onclick="return confirm('Are you sure you want to delete this product?');"
+                class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-bold transition flex items-center gap-2">
+                <i class="fas fa-trash"></i> Delete
+            </a>
+        </div>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div class="glass-card p-4 rounded-[2rem] overflow-hidden">
-            <img src="/static/{{ product.image }}" class="w-full rounded-2xl" alt="{{ product.name }}">
+            {% if product.image %}
+            <img src="{{ product.image_url }}" class="w-full rounded-2xl" alt="{{ product.name }}">
+            {% else %}
+            <div
+                class="w-full aspect-square bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center rounded-2xl">
+                <i class="fas fa-image text-6xl text-white/20"></i>
+            </div>
+            {% endif %}
         </div>
 
         <div>
@@ -27,8 +47,8 @@
                     <span>Stock: {{ product.stock }} units</span>
                 </div>
                 <div class="flex items-center">
-                    <i class="fas fa-shield-alt mr-2 text-indigo-400"></i>
-                    <span>Secure Purchase</span>
+                    <i class="fas fa-tag mr-2 text-indigo-400"></i>
+                    <span>{{ product.category.name|default:"Uncategorized" }}</span>
                 </div>
             </div>
 
